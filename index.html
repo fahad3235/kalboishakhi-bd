@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kalboishakhi BD — Nor’wester Safety Guide for Bangladesh</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Bangladesh · Pre-monsoon · BMD guidance</p>
+        <h1>Kalboishakhi BD <span class="h1-bn">কালবৈশাখী</span></h1>
+        <p class="tagline" data-i18n="tagline">Kalboishakhi (nor’wester) safety for Bangladesh — what it is, how to spot one coming, and how to stay safe before, during and after the storm.</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button">বাংলা</button>
+    </div>
+    <div class="stats" id="factGrid"></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="guide" type="button" data-i18n="tabGuide">Guide</button>
+  <button class="tab" data-tab="risk" type="button" data-i18n="tabRisk">Risk Check</button>
+  <button class="tab" data-tab="safety" type="button" data-i18n="tabSafety">Safety</button>
+  <button class="tab" data-tab="learn" type="button" data-i18n="tabLearn">Learn</button>
+  <button class="tab" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+  <button class="tab" data-tab="mine" type="button" data-i18n="tabMine">My Storms</button>
+</nav>
+
+<main>
+  <!-- GUIDE -->
+  <section id="tab-guide" class="panel active">
+    <div class="card">
+      <h2 data-i18n="whatTitle">What is a Kalboishakhi?</h2>
+      <p id="whatText">—</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="seasonTitle">Kalboishakhi season in Bangladesh</h2>
+      <p><span id="seasonBadge" class="badge">—</span></p>
+      <p id="seasonText">—</p>
+      <p id="seasonCountdown">—</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="guideFacts">Six verified facts</h2>
+      <ul id="factsList" class="tips"></ul>
+    </div>
+  </section>
+
+  <!-- RISK CHECK -->
+  <section id="tab-risk" class="panel">
+    <h2 data-i18n="riskTitle">Check the risk right now</h2>
+    <p data-i18n="riskIntro">Tick what you see and hear around you. This is a guide based on warning signs, not a forecast — always check the BMD forecast too.</p>
+    <div class="card form-card">
+      <div id="riskGroups"></div>
+      <button id="riskClearBtn" class="btn ghost" type="button" data-i18n="riskClear">Clear all</button>
+    </div>
+    <div id="riskResult" class="result">
+      <h3 id="riskResultTitle" data-i18n="riskResult">Risk level</h3>
+      <p id="riskScore"></p>
+      <p id="riskResultText" data-i18n="riskNone">Choose what you observe — the risk level will appear here.</p>
+    </div>
+    <p class="note" data-i18n="riskBmd">Check the Bangladesh Meteorological Department (BMD) forecast — this check cannot replace it.</p>
+    <p class="note" data-i18n="riskDisclaimer">A guide, not a forecast. Conditions can change in minutes.</p>
+  </section>
+
+  <!-- SAFETY -->
+  <section id="tab-safety" class="panel">
+    <h2 data-i18n="safetyTitle">Safety checklist</h2>
+    <p data-i18n="safetyIntro">Tick each step as you do it. Your checklist is saved in this browser.</p>
+    <div class="card">
+      <p><strong id="safetyCount">0/15</strong> <span data-i18n="safetyProgress">done</span></p>
+      <div class="progress"><div id="safetyBar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"></div></div>
+      <div id="safetyList"></div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="tab-learn" class="panel">
+    <h2 data-i18n="learnTitle">Learn about Kalboishakhi</h2>
+    <div class="card">
+      <h3 data-i18n="formationTitle">How a Kalboishakhi forms</h3>
+      <ol id="formationList" class="steps"></ol>
+    </div>
+    <div class="card">
+      <h3 data-i18n="signsTitle">Six warning signs</h3>
+      <ul id="signsList" class="tips"></ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="windTitle">Wind-speed guide</h3>
+      <table id="windTable" class="wind-table"></table>
+      <p class="note" data-i18n="windNote">A guide, not an official BMD scale. BMD typically warns of 60–80 km/h winds.</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="tornadoTitle">The 1989 Daulatpur–Saturia tornado</h3>
+      <p id="tornadoText">—</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="lightningTitle">Lightning in Bangladesh</h3>
+      <p id="lightningText">—</p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="mythsTitle">Myths vs facts</h3>
+      <ul id="mythsList" class="tips"></ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="faqTitle">Questions people ask</h3>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="panel">
+    <h2 data-i18n="quizTitle">Test what you learned</h2>
+    <p><span data-i18n="quizScore">Score</span>: <strong id="quizScore">0 / 8</strong> · <span data-i18n="bestScore">Best score</span>: <strong id="bestScore">0 / 8</strong></p>
+    <div id="quizBox" class="card">
+      <button id="quizStartBtn" class="btn" type="button" data-i18n="quizStart">Start quiz</button>
+      <div id="quizQ"></div>
+      <div id="quizOpts"></div>
+      <p id="quizFeedback"></p>
+      <button id="quizNextBtn" class="btn" type="button" data-i18n="quizNext" hidden>Next question</button>
+    </div>
+  </section>
+
+  <!-- MY STORMS -->
+  <section id="tab-mine" class="panel">
+    <h2 data-i18n="mineTitle">My storms</h2>
+    <p data-i18n="mineIntro">Log the storms you experience. Everything stays in this browser.</p>
+    <div class="card form-card">
+      <dl class="totals">
+        <div><dt data-i18n="statsStorms">Storms logged</dt><dd id="stormsCount">0</dd></div>
+        <div><dt data-i18n="statsHail">Hail storms</dt><dd id="hailCount">0</dd></div>
+        <div class="total-row"><dt data-i18n="statsWorst">Worst wind</dt><dd id="worstWind">—</dd></div>
+      </dl>
+      <label><span data-i18n="stormDate">Date</span>
+        <input id="stormDate" type="date">
+      </label>
+      <label><span data-i18n="stormPlace">Place</span>
+        <input id="stormPlace" type="text" maxlength="60" placeholder="">
+      </label>
+      <label><span data-i18n="stormWind">Wind estimate (km/h, optional)</span>
+        <input id="stormWind" type="number" min="0" max="250" placeholder="">
+      </label>
+      <label class="check-row"><input id="stormHail" type="checkbox"> <span data-i18n="stormHail">Hail fell</span></label>
+      <label><span data-i18n="stormDamage">Damage</span>
+        <select id="stormDamage">
+          <option value="none" data-i18n="damageNone">None</option>
+          <option value="minor" data-i18n="damageMinor">Minor</option>
+          <option value="major" data-i18n="damageMajor">Major</option>
+        </select>
+      </label>
+      <label><span data-i18n="stormNotes">Notes (optional)</span>
+        <input id="stormNotes" type="text" maxlength="200" placeholder="">
+      </label>
+      <button id="stormAddBtn" class="btn" type="button" data-i18n="stormAdd">Add storm</button>
+      <p class="note" id="stormError"></p>
+      <div id="stormsList"></div>
+      <p id="stormsEmpty" class="note" data-i18n="stormEmpty">No storms logged yet — add one above.</p>
+    </div>
+    <div class="card tools">
+      <button id="exportBtn" class="btn" type="button" data-i18n="exportBtn">Export JSON</button>
+      <button id="importBtn" class="btn" type="button" data-i18n="importBtn">Import JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button id="eraseBtn" class="btn danger" type="button" data-i18n="eraseBtn">Erase all</button>
+      <p class="note" id="savedNote" data-i18n="savedNote">Saved in this browser only.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer">General safety information, not an official forecast. For official warnings follow the Bangladesh Meteorological Department (BMD). In an emergency call 999. Facts verified Dec 2026.</p>
+  <p>Kalboishakhi BD · Offline — no network requests, data stays in your browser.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
